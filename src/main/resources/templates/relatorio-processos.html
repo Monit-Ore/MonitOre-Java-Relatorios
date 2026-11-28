@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <title>Title</title>
+    <meta charset="UTF-8" />
+    <title>Relatório de Processos</title>
     <style>
-        @page  {
+        @page {
             size: A4;
             margin: 1.4cm;
 
@@ -15,9 +15,215 @@
                 color: #888888;
             }
         }
+
+        body {
+            font-family: Helvetica, Arial, sans-serif;
+            font-size: 10px;
+            color: #222222;
+        }
+
+        h1 {
+            color: #1f3864;
+            text-align: center;
+            font-size: 20px;
+            margin: 0 0 4px 0;
+        }
+
+        .subtitulo {
+            color: #777777;
+            text-align: center;
+            font-size: 10px;
+            margin: 0 0 16px 0;
+        }
+
+        .resumo {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 16px;
+        }
+
+        .resumo td {
+            border: 1px solid #d9d9d9;
+            text-align: center;
+            padding: 8px;
+            width: 25%;
+        }
+
+        .resumo .valor {
+            display: block;
+            font-size: 17px;
+            font-weight: bold;
+            color: #1f3864;
+        }
+
+        .resumo .rotulo {
+            color: #777777;
+            font-size: 9px;
+        }
+
+        .bloco {
+            margin-top: 18px;
+            page-break-inside: avoid;
+        }
+
+        h2 {
+            color: #1f3864;
+            font-size: 14px;
+            border-bottom: 2px solid #1f3864;
+            padding-bottom: 4px;
+            margin: 0 0 6px 0;
+        }
+
+        .identificacao {
+            color: #555555;
+            margin: 0 0 10px 0;
+        }
+
+        h3 {
+            font-size: 11px;
+            color: #1f3864;
+            margin: 12px 0 4px 0;
+        }
+
+        table.processos {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table.processos th {
+            background-color: #1f3864;
+            color: #ffffff;
+            text-align: left;
+            font-size: 9px;
+            padding: 5px;
+        }
+
+        table.processos td {
+            border: 1px solid #cccccc;
+            padding: 5px;
+        }
+
+        tr:nth-child(even) td {
+            background-color: #f5f7fb;
+        }
+
+        .numero {
+            text-align: right;
+        }
+
+        .vazio {
+            color: #888888;
+            font-style: italic;
+            margin: 4px 0 0 0;
+        }
     </style>
 </head>
 <body>
+
+<h1>Relatório de Processos — Camada Gold</h1>
+<p class="subtitulo"
+   th:text="'Gerado em ' + ${dataGeracao} + ' | Dados atualizados em ' + ${atualizadoEm}">
+    Gerado em 01/01/2026 | Dados atualizados em 01/01/2026
+</p>
+
+<table class="resumo">
+    <tr>
+        <td><span class="valor" th:text="${totalTorres}">0</span><span class="rotulo">Torres</span></td>
+        <td><span class="valor" th:text="${totalPcs}">0</span><span class="rotulo">PCs industriais</span></td>
+        <td><span class="valor" th:text="${totalLeituras}">0</span><span class="rotulo">Leituras no histórico</span></td>
+        <td><span class="valor" th:text="${#lists.size(torres)}">0</span><span class="rotulo">Blocos no relatório</span></td>
+    </tr>
+</table>
+
+<div class="bloco" th:each="grupo : ${torres}">
+    <h2 th:text="${grupo.torre}">Torre</h2>
+    <p class="identificacao"
+       th:text="'PC industrial: ' + ${grupo.pcIndustrial} + ' | Mineradora: ' + ${grupo.mineradora}">
+        PC industrial: — | Mineradora: —
+    </p>
+
+    <h3>Processos que mais consomem CPU</h3>
+    <table class="processos" th:if="${!#lists.isEmpty(grupo.topCpu)}">
+        <thead>
+        <tr>
+            <th>Processo</th>
+            <th>PID</th>
+            <th class="numero">CPU (%)</th>
+            <th class="numero">RAM (%)</th>
+            <th>Nível</th>
+            <th>Última leitura</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="p : ${grupo.topCpu}">
+            <td th:text="${p.processo}">processo</td>
+            <td th:text="${p.pid}">—</td>
+            <td class="numero" th:text="${#numbers.formatDecimal(p.cpuPct, 1, 'POINT', 1, 'COMMA')}">0,0</td>
+            <td class="numero" th:text="${#numbers.formatDecimal(p.ramPct, 1, 'POINT', 1, 'COMMA')}">0,0</td>
+            <td th:text="${p.nivel}">—</td>
+            <td th:text="${p.dataHora}">—</td>
+        </tr>
+        </tbody>
+    </table>
+    <p class="vazio" th:if="${#lists.isEmpty(grupo.topCpu)}">Sem leituras de CPU para este PC.</p>
+
+    <h3>Processos que mais consomem RAM</h3>
+    <table class="processos" th:if="${!#lists.isEmpty(grupo.topRam)}">
+        <thead>
+        <tr>
+            <th>Processo</th>
+            <th>PID</th>
+            <th class="numero">RAM (%)</th>
+            <th class="numero">RAM (MB)</th>
+            <th class="numero">CPU (%)</th>
+            <th>Nível</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="p : ${grupo.topRam}">
+            <td th:text="${p.processo}">processo</td>
+            <td th:text="${p.pid}">—</td>
+            <td class="numero" th:text="${#numbers.formatDecimal(p.ramPct, 1, 'POINT', 1, 'COMMA')}">0,0</td>
+            <td class="numero" th:text="${#numbers.formatDecimal(p.ramMb, 1, 'POINT', 1, 'COMMA')}">0,0</td>
+            <td class="numero" th:text="${#numbers.formatDecimal(p.cpuPct, 1, 'POINT', 1, 'COMMA')}">0,0</td>
+            <td th:text="${p.nivel}">—</td>
+        </tr>
+        </tbody>
+    </table>
+    <p class="vazio" th:if="${#lists.isEmpty(grupo.topRam)}">Sem leituras de RAM para este PC.</p>
+
+    <h3>Processos que mais consomem Disco</h3>
+    <table class="processos" th:if="${!#lists.isEmpty(grupo.topDisco)}">
+        <thead>
+        <tr>
+            <th>Processo</th>
+            <th>PID</th>
+            <th class="numero">Disco (MB/s)</th>
+            <th class="numero">CPU (%)</th>
+            <th class="numero">RAM (%)</th>
+            <th>Última leitura</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="p : ${grupo.topDisco}">
+            <td th:text="${p.processo}">processo</td>
+            <td th:text="${p.pid}">—</td>
+            <td class="numero"
+                th:text="${p.discoMb != null ? #numbers.formatDecimal(p.discoMb, 1, 'POINT', 1, 'COMMA') : '—'}">—</td>
+            <td class="numero" th:text="${#numbers.formatDecimal(p.cpuPct, 1, 'POINT', 1, 'COMMA')}">0,0</td>
+            <td class="numero" th:text="${#numbers.formatDecimal(p.ramPct, 1, 'POINT', 1, 'COMMA')}">0,0</td>
+            <td th:text="${p.dataHora}">—</td>
+        </tr>
+        </tbody>
+    </table>
+    <p class="vazio" th:if="${#lists.isEmpty(grupo.topDisco)}">
+        Nenhuma métrica de disco por processo disponível no Gold.
+    </p>
+</div>
+
+<p class="vazio" th:if="${#lists.isEmpty(torres)}">
+    Nenhum processo encontrado no histórico da camada Gold.
+</p>
 
 </body>
 </html>

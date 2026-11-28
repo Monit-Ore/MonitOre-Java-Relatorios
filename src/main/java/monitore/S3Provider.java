@@ -9,11 +9,7 @@ public class S3Provider {
     private final AwsCredentialsProvider credentials;
 
     public S3Provider() {
-        this(DefaultCredentialsProvider.create());
-    }
-
-    public S3Provider(AwsCredentialsProvider credentials) {
-        this.credentials = credentials;
+        this.credentials = DefaultCredentialsProvider.create();
     }
 
     public S3Client getS3Client() {
