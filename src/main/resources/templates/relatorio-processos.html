@@ -46,7 +46,7 @@
             border: 1px solid #d9d9d9;
             text-align: center;
             padding: 8px;
-            width: 25%;
+            width: 33.33%;
         }
 
         .resumo .valor {
@@ -77,6 +77,12 @@
         .identificacao {
             color: #555555;
             margin: 0 0 10px 0;
+        }
+
+        .captura {
+            color: #555555;
+            font-size: 9px;
+            margin: 8px 0 0 0;
         }
 
         h3 {
@@ -128,7 +134,6 @@
 
 <table class="resumo">
     <tr>
-        <td><span class="valor" th:text="${totalTorres}">0</span><span class="rotulo">Torres</span></td>
         <td><span class="valor" th:text="${totalPcs}">0</span><span class="rotulo">PCs industriais</span></td>
         <td><span class="valor" th:text="${totalLeituras}">0</span><span class="rotulo">Leituras no período</span></td>
         <td><span class="valor" th:text="${#lists.size(torres)}">0</span><span class="rotulo">Blocos no relatório</span></td>
@@ -174,9 +179,9 @@
             <th>Processo</th>
             <th>PID</th>
             <th class="numero">RAM (%)</th>
-            <th class="numero">RAM (MB)</th>
             <th class="numero">CPU (%)</th>
             <th>Nível</th>
+            <th>Última leitura</th>
         </tr>
         </thead>
         <tbody>
@@ -184,40 +189,16 @@
             <td th:text="${p.processo}">processo</td>
             <td th:text="${p.pid}">—</td>
             <td class="numero" th:text="${#numbers.formatDecimal(p.ramPct, 1, 'POINT', 1, 'COMMA')}">0,0</td>
-            <td class="numero" th:text="${#numbers.formatDecimal(p.ramMb, 1, 'POINT', 1, 'COMMA')}">0,0</td>
             <td class="numero" th:text="${#numbers.formatDecimal(p.cpuPct, 1, 'POINT', 1, 'COMMA')}">0,0</td>
             <td th:text="${p.nivel}">—</td>
+            <td th:text="${p.dataHora}">—</td>
         </tr>
         </tbody>
     </table>
     <p class="vazio" th:if="${#lists.isEmpty(grupo.topRam)}">Sem leituras de RAM para este PC.</p>
 
-    <h3>Processos que mais consomem Disco</h3>
-    <table class="processos" th:if="${!#lists.isEmpty(grupo.topDisco)}">
-        <thead>
-        <tr>
-            <th>Processo</th>
-            <th>PID</th>
-            <th class="numero">Disco (MB/s)</th>
-            <th class="numero">CPU (%)</th>
-            <th class="numero">RAM (%)</th>
-            <th>Última leitura</th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr th:each="p : ${grupo.topDisco}">
-            <td th:text="${p.processo}">processo</td>
-            <td th:text="${p.pid}">—</td>
-            <td class="numero"
-                th:text="${p.discoMb != null ? #numbers.formatDecimal(p.discoMb, 1, 'POINT', 1, 'COMMA') : '—'}">—</td>
-            <td class="numero" th:text="${#numbers.formatDecimal(p.cpuPct, 1, 'POINT', 1, 'COMMA')}">0,0</td>
-            <td class="numero" th:text="${#numbers.formatDecimal(p.ramPct, 1, 'POINT', 1, 'COMMA')}">0,0</td>
-            <td th:text="${p.dataHora}">—</td>
-        </tr>
-        </tbody>
-    </table>
-    <p class="vazio" th:if="${#lists.isEmpty(grupo.topDisco)}">
-        Nenhuma métrica de disco por processo disponível no Gold.
+    <p class="captura" th:text="'Última captura: ' + ${grupo.ultimaCaptura}">
+        Última captura: —
     </p>
 </div>
 

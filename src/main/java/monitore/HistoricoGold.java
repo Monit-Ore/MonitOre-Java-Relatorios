@@ -119,7 +119,7 @@ public class HistoricoGold {
 
     /**
      * Monta os blocos do relatorio: um por torre / PC industrial, com os
-     * processos que mais consomem CPU, RAM e disco em cada um.
+     * processos que mais consomem CPU e RAM em cada um.
      */
     public List<RelatorioTorre> montarRelatorio(int limite) {
         Map<String, List<Processo>> grupos = new LinkedHashMap<>();
@@ -146,6 +146,7 @@ public class HistoricoGold {
             bloco.setTorre(referencia.getTorre());
             bloco.setPcIndustrial(referencia.getPcIndustrial());
             bloco.setMineradora(referencia.getMineradora());
+            bloco.setUltimaCaptura(ultimaCaptura(leituras));
             bloco.setTopCpu(top(
                     ultimos,
                     Comparator.comparingDouble(Processo::getCpuPct)
@@ -157,19 +158,6 @@ public class HistoricoGold {
                     Comparator.comparingDouble(Processo::getRamPct)
                             .thenComparingDouble(Processo::getRamMb)
                             .thenComparing(Processo::getProcesso),
-                    limite));
-
-            // Nem toda versao do Gold tem disco por processo; quando nao tem,
-            // a tabela do PDF avisa que o dado nao esta disponivel.
-            List<Processo> comDisco = new ArrayList<>();
-            for (Processo processo : ultimos) {
-                if (processo.getDiscoMb() != null) {
-                    comDisco.add(processo);
-                }
-            }
-            bloco.setTopDisco(top(
-                    comDisco,
-                    Comparator.comparingDouble(Processo::getDiscoMb).thenComparing(Processo::getProcesso),
                     limite));
 
             relatorio.add(bloco);
@@ -200,8 +188,6 @@ public class HistoricoGold {
         processo.setCpuAbsolutaPct(numero(node, "cpu_absoluta_pct", "PROC_CPU_ABSOLUTA_PCT", "procCpuAbsolutaPct"));
         processo.setRamPct(numero(node, "ram_pct", "PROC_RAM_PCT", "procRamPct"));
         processo.setRamMb(numero(node, "ram_mb", "PROC_RAM_MB", "procRamMb"));
-        processo.setDiscoMb(numero(node, "disco_mb", "disco_io_mbs", "PROC_DISCO_IO_MBS", "procDiscoIoMbs",
-                "discoMbs"));
         processo.setNivel(texto(node, "nivel", "NIVEL", "NIVEL_PROCESSO"));
         return processo;
     }
@@ -212,6 +198,19 @@ public class HistoricoGold {
         return pid.equals("0")
                 || nome.equals("idle")
                 || nome.startsWith("system idle");
+    }
+
+    /** Data/hora da captura mais recente do PC, exibida no fim de cada bloco. */
+    private String ultimaCaptura(List<Processo> leituras) {
+        String maisRecente = SEM_DADO;
+        for (Processo processo : leituras) {
+            String dataHora = processo.getDataHora();
+            if (dataHora != null && !dataHora.isBlank()
+                    && (maisRecente.equals(SEM_DADO) || dataHora.compareTo(maisRecente) > 0)) {
+                maisRecente = dataHora;
+            }
+        }
+        return maisRecente;
     }
 
     private List<Processo> ultimaLeituraPorProcesso(List<Processo> leituras) {

@@ -10,9 +10,9 @@ public class RelatorioTorre {
     private String torre;
     private String pcIndustrial;
     private String mineradora;
+    private String ultimaCaptura;
     private List<Processo> topCpu = new ArrayList<>();
     private List<Processo> topRam = new ArrayList<>();
-    private List<Processo> topDisco = new ArrayList<>();
 
     public String getTorre() {
         return torre;
@@ -38,6 +38,14 @@ public class RelatorioTorre {
         this.mineradora = mineradora;
     }
 
+    public String getUltimaCaptura() {
+        return ultimaCaptura;
+    }
+
+    public void setUltimaCaptura(String ultimaCaptura) {
+        this.ultimaCaptura = ultimaCaptura;
+    }
+
     public List<Processo> getTopCpu() {
         return topCpu;
     }
@@ -52,13 +60,5 @@ public class RelatorioTorre {
 
     public void setTopRam(List<Processo> topRam) {
         this.topRam = topRam;
-    }
-
-    public List<Processo> getTopDisco() {
-        return topDisco;
-    }
-
-    public void setTopDisco(List<Processo> topDisco) {
-        this.topDisco = topDisco;
     }
 }

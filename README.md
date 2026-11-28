@@ -37,7 +37,8 @@ Opções: `--entrada`, `--saida`, `--bucket`, `--prefixo` e `--ajuda`. Sem
 padrão (variáveis de ambiente, perfil ou role da instância).
 
 O PDF mostra o período selecionado, a quantidade de leituras no período e, para
-cada torre/PC, os processos com maior consumo de CPU, RAM e disco.
+cada PC industrial, os processos com maior consumo de CPU e RAM e o horário da
+última captura.
 
 A integração com o botão do site está documentada em
 `../MonitOre-website/docs/relatorios-java.md`.

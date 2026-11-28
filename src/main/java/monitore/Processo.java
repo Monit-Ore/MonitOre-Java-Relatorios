@@ -16,7 +16,6 @@ public class Processo {
     private Double cpuAbsolutaPct;
     private Double ramPct;
     private Double ramMb;
-    private Double discoMb;
     private String nivel;
 
     public String getTorre() {
@@ -100,14 +99,6 @@ public class Processo {
 
     public void setRamMb(Double ramMb) {
         this.ramMb = ramMb;
-    }
-
-    public Double getDiscoMb() {
-        return discoMb;
-    }
-
-    public void setDiscoMb(Double discoMb) {
-        this.discoMb = discoMb;
     }
 
     public String getNivel() {

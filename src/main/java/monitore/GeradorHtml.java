@@ -38,10 +38,8 @@ public class GeradorHtml {
 
     public String gerarHtml(List<RelatorioTorre> torres, String atualizadoEm, int totalLeituras,
                             LocalDate inicio, LocalDate fim) {
-        Set<String> nomesTorre = new HashSet<>();
         Set<String> pcs = new HashSet<>();
         for (RelatorioTorre torre : torres) {
-            nomesTorre.add(torre.getTorre());
             pcs.add(torre.getTorre() + "|" + torre.getPcIndustrial());
         }
 
@@ -50,7 +48,6 @@ public class GeradorHtml {
         contexto.setVariable("dataGeracao",
                 LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm")));
         contexto.setVariable("atualizadoEm", atualizadoEm);
-        contexto.setVariable("totalTorres", nomesTorre.size());
         contexto.setVariable("totalPcs", pcs.size());
         contexto.setVariable("totalLeituras", totalLeituras);
         contexto.setVariable("periodo", inicio != null && fim != null
