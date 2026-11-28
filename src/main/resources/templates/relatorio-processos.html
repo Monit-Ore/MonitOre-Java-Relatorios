@@ -122,15 +122,15 @@
 
 <h1>Relatório de Processos — Camada Gold</h1>
 <p class="subtitulo"
-   th:text="'Gerado em ' + ${dataGeracao} + ' | Dados atualizados em ' + ${atualizadoEm}">
-    Gerado em 01/01/2026 | Dados atualizados em 01/01/2026
+   th:text="'Gerado em ' + ${dataGeracao} + ' | Período: ' + ${periodo} + ' | Dados atualizados em ' + ${atualizadoEm}">
+    Gerado em 01/01/2026 | Período: 01/01/2026 a 31/01/2026 | Dados atualizados em 01/01/2026
 </p>
 
 <table class="resumo">
     <tr>
         <td><span class="valor" th:text="${totalTorres}">0</span><span class="rotulo">Torres</span></td>
         <td><span class="valor" th:text="${totalPcs}">0</span><span class="rotulo">PCs industriais</span></td>
-        <td><span class="valor" th:text="${totalLeituras}">0</span><span class="rotulo">Leituras no histórico</span></td>
+        <td><span class="valor" th:text="${totalLeituras}">0</span><span class="rotulo">Leituras no período</span></td>
         <td><span class="valor" th:text="${#lists.size(torres)}">0</span><span class="rotulo">Blocos no relatório</span></td>
     </tr>
 </table>
@@ -222,7 +222,7 @@
 </div>
 
 <p class="vazio" th:if="${#lists.isEmpty(torres)}">
-    Nenhum processo encontrado no histórico da camada Gold.
+    Nenhum processo encontrado no período selecionado da camada Gold.
 </p>
 
 </body>

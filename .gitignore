@@ -1,4 +1,6 @@
-target/
+# Build output: ignorar tudo, exceto o jar de distribuição
+target/*
+!target/MonitOre-Relatorios.jar
 !.mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/

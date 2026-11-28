@@ -5,6 +5,7 @@ import org.thymeleaf.context.Context;
 import org.thymeleaf.templatemode.TemplateMode;
 import org.thymeleaf.templateresolver.ClassLoaderTemplateResolver;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.HashSet;
@@ -16,6 +17,7 @@ import java.util.Set;
  */
 public class GeradorHtml {
     private static final String NOME_TEMPLATE = "relatorio-processos";
+    private static final String SEM_DADO_PERIODO = "—";
 
     private final TemplateEngine templateEngine;
 
@@ -31,6 +33,11 @@ public class GeradorHtml {
     }
 
     public String gerarHtml(List<RelatorioTorre> torres, String atualizadoEm, int totalLeituras) {
+        return gerarHtml(torres, atualizadoEm, totalLeituras, null, null);
+    }
+
+    public String gerarHtml(List<RelatorioTorre> torres, String atualizadoEm, int totalLeituras,
+                            LocalDate inicio, LocalDate fim) {
         Set<String> nomesTorre = new HashSet<>();
         Set<String> pcs = new HashSet<>();
         for (RelatorioTorre torre : torres) {
@@ -46,6 +53,10 @@ public class GeradorHtml {
         contexto.setVariable("totalTorres", nomesTorre.size());
         contexto.setVariable("totalPcs", pcs.size());
         contexto.setVariable("totalLeituras", totalLeituras);
+        contexto.setVariable("periodo", inicio != null && fim != null
+                ? inicio.format(DateTimeFormatter.ofPattern("dd/MM/yyyy"))
+                        + " a " + fim.format(DateTimeFormatter.ofPattern("dd/MM/yyyy"))
+                :SEM_DADO_PERIODO);
 
         return templateEngine.process(NOME_TEMPLATE, contexto);
     }

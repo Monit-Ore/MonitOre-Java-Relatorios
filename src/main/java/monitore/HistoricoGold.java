@@ -3,12 +3,15 @@ package monitore;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * Busca e interpreta o historico de processos da camada Gold.
@@ -17,6 +20,7 @@ import java.util.Map;
 public class HistoricoGold {
     private static final String NOME_ARQUIVO = "historico_processos.json";
     private static final String SEM_DADO = "—";
+    private static final Pattern DATA_BRASILEIRA = Pattern.compile("^(\\d{2})/(\\d{2})/(\\d{4})");
 
     private final LeituraGold leitura;
     private final String jsonLocal;
@@ -60,6 +64,57 @@ public class HistoricoGold {
         } catch (Exception e) {
             throw new IllegalStateException("Não foi possível ler o histórico Gold: " + e.getMessage(), e);
         }
+    }
+
+    /**
+     * Mantém apenas as leituras cuja data está entre início e fim (inclusive).
+     * Deve ser chamado depois de carregar(). O total usado no PDF passa a ser
+     * o do período escolhido na tela, não o histórico inteiro.
+     */
+    public int filtrarPorPeriodo(LocalDate inicio, LocalDate fim) {
+        if (inicio == null || fim == null) {
+            throw new IllegalArgumentException("Período inválido: informe início e fim.");
+        }
+        if (inicio.isAfter(fim)) {
+            throw new IllegalArgumentException("Período inválido: o início não pode ser maior que o fim.");
+        }
+
+        processos.removeIf(processo -> {
+            LocalDate data = paraData(processo.getDataHora());
+            return data == null || data.isBefore(inicio) || data.isAfter(fim);
+        });
+        return processos.size();
+    }
+
+    /** Converte os formatos de data usados pelo pipeline para LocalDate. */
+    private LocalDate paraData(String valor) {
+        if (valor == null || valor.isBlank()) {
+            return null;
+        }
+        String texto = valor.trim();
+
+        // ISO: 2026-11-25, 2026-11-25T19:29:40, 2026-11-25T19:29:40-03:00...
+        if (texto.length() >= 10) {
+            try {
+                return LocalDate.parse(texto.substring(0, 10));
+            } catch (Exception ignorado) {
+                // tenta o formato brasileiro abaixo
+            }
+        }
+
+        // Formato legado: 25/11/2026 ou 25/11/2026 19:29:40
+        Matcher matcher = DATA_BRASILEIRA.matcher(texto);
+        if (matcher.find()) {
+            try {
+                return LocalDate.of(
+                        Integer.parseInt(matcher.group(3)),
+                        Integer.parseInt(matcher.group(2)),
+                        Integer.parseInt(matcher.group(1)));
+            } catch (Exception ignorado) {
+                return null;
+            }
+        }
+        return null;
     }
 
     /**
