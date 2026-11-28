@@ -15,7 +15,6 @@ public class Processo {
     private Double cpuPct;
     private Double cpuAbsolutaPct;
     private Double ramPct;
-    private Double ramMb;
     private String nivel;
 
     public String getTorre() {
@@ -91,14 +90,6 @@ public class Processo {
 
     public void setRamPct(Double ramPct) {
         this.ramPct = ramPct;
-    }
-
-    public double getRamMb() {
-        return ramMb == null ? 0 : ramMb;
-    }
-
-    public void setRamMb(Double ramMb) {
-        this.ramMb = ramMb;
     }
 
     public String getNivel() {

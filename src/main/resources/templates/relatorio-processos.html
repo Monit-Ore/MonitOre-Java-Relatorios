@@ -154,7 +154,6 @@
             <th>Processo</th>
             <th>PID</th>
             <th class="numero">CPU (%)</th>
-            <th class="numero">RAM (%)</th>
             <th>Nível</th>
             <th>Última leitura</th>
         </tr>
@@ -164,7 +163,6 @@
             <td th:text="${p.processo}">processo</td>
             <td th:text="${p.pid}">—</td>
             <td class="numero" th:text="${#numbers.formatDecimal(p.cpuPct, 1, 'POINT', 1, 'COMMA')}">0,0</td>
-            <td class="numero" th:text="${#numbers.formatDecimal(p.ramPct, 1, 'POINT', 1, 'COMMA')}">0,0</td>
             <td th:text="${p.nivel}">—</td>
             <td th:text="${p.dataHora}">—</td>
         </tr>
@@ -179,7 +177,6 @@
             <th>Processo</th>
             <th>PID</th>
             <th class="numero">RAM (%)</th>
-            <th class="numero">CPU (%)</th>
             <th>Nível</th>
             <th>Última leitura</th>
         </tr>
@@ -189,7 +186,6 @@
             <td th:text="${p.processo}">processo</td>
             <td th:text="${p.pid}">—</td>
             <td class="numero" th:text="${#numbers.formatDecimal(p.ramPct, 1, 'POINT', 1, 'COMMA')}">0,0</td>
-            <td class="numero" th:text="${#numbers.formatDecimal(p.cpuPct, 1, 'POINT', 1, 'COMMA')}">0,0</td>
             <td th:text="${p.nivel}">—</td>
             <td th:text="${p.dataHora}">—</td>
         </tr>

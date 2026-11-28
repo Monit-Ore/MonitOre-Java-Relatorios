@@ -150,13 +150,11 @@ public class HistoricoGold {
             bloco.setTopCpu(top(
                     ultimos,
                     Comparator.comparingDouble(Processo::getCpuPct)
-                            .thenComparingDouble(Processo::getRamPct)
                             .thenComparing(Processo::getProcesso),
                     limite));
             bloco.setTopRam(top(
                     ultimos,
                     Comparator.comparingDouble(Processo::getRamPct)
-                            .thenComparingDouble(Processo::getRamMb)
                             .thenComparing(Processo::getProcesso),
                     limite));
 
@@ -187,7 +185,6 @@ public class HistoricoGold {
         processo.setCpuPct(numero(node, "cpu_pct", "cpu_global_pct", "PROC_CPU_GLOBAL_PCT", "procCpuGlobalPct"));
         processo.setCpuAbsolutaPct(numero(node, "cpu_absoluta_pct", "PROC_CPU_ABSOLUTA_PCT", "procCpuAbsolutaPct"));
         processo.setRamPct(numero(node, "ram_pct", "PROC_RAM_PCT", "procRamPct"));
-        processo.setRamMb(numero(node, "ram_mb", "PROC_RAM_MB", "procRamMb"));
         processo.setNivel(texto(node, "nivel", "NIVEL", "NIVEL_PROCESSO"));
         return processo;
     }
