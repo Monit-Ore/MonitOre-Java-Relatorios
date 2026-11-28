@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <style>
+        @page  {
+            size: A4;
+            margin: 1.4cm;
+
+            @bottom-right {
+                content: "Página " counter(page) " de " counter(pages);
+                font-family: Helvetica, Arial, sans-serif;
+                font-size: 9px;
+                color: #888888;
+            }
+        }
+    </style>
+</head>
+<body>
+
+</body>
+</html>
