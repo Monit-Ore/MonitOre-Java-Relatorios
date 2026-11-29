@@ -1,6 +1,6 @@
 # MonitOre-Java-Relatorios
 
-Gera o PDF de processos da camada Gold do MonitOre. O período é informado por
+Gera o PDF de processos da camada Ouro do MonitOre. O período é informado por
 `--inicio` e `--fim` (`AAAA-MM-DD`, ambos inclusivos) e filtra as leituras antes
 da montagem do relatório.
 
@@ -33,8 +33,9 @@ java -jar target/MonitOre-Relatorios.jar \
 
 Opções: `--entrada`, `--saida`, `--bucket`, `--prefixo` e `--ajuda`. Sem
 `--bucket`, usa `MONITORE_BUCKET`, `S3_BUCKET` ou o bucket padrão; sem
-`--prefixo`, usa `S3_PREFIX_GOLD` ou `gold/`. Credenciais AWS seguem o provedor
-padrão (variáveis de ambiente, perfil ou role da instância).
+`--prefixo`, usa `S3_PREFIXO_OURO`, `S3_PREFIX_GOLD` (legado) ou `ouro/`.
+Credenciais AWS seguem o provedor padrão (variáveis de ambiente, perfil ou role
+da instância).
 
 O PDF mostra o período selecionado, a quantidade de leituras no período e, para
 cada PC industrial, os processos com maior consumo de CPU e RAM e o horário da

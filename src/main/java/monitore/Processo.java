@@ -1,9 +1,9 @@
 package monitore;
 
 /**
- * Uma leitura de processo do historico da camada Gold.
+ * Uma leitura de processo do historico da camada Ouro.
  * Os nomes dos campos aceitam os formatos snake_case, UPPER_CASE e camelCase
- * usados pelos diferentes productores do MonitOre (ver HistoricoGold).
+ * usados pelos diferentes productores do MonitOre (ver HistoricoOuro).
  */
 public class Processo {
     private String torre;

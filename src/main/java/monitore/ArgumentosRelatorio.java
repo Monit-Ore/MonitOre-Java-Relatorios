@@ -13,7 +13,7 @@ import java.time.format.DateTimeParseException;
  *
  * 'entrada' é opcional. Sem ela o histórico é lido do S3 (útil para executar o
  * jar sozinho em uma instância). Com ela, o backend Node repassa o JSON que já
- * leu da mesma camada Gold usada pelo site.
+ * leu da mesma camada Ouro usada pelo site.
  */
 public final class ArgumentosRelatorio {
     private LocalDate inicio;
@@ -112,10 +112,11 @@ public final class ArgumentosRelatorio {
                 cfg.saida = Path.of("relatorio-processos_" + cfg.inicio + "_a_" + cfg.fim + ".pdf");
             }
             if (cfg.bucket == null || cfg.bucket.isBlank()) {
-                cfg.bucket = primeiroEnv("MONITORE_BUCKET", "S3_BUCKET", LeituraGold.NOME_BUCKET);
+                cfg.bucket = primeiroEnv("MONITORE_BUCKET", "S3_BUCKET", LeituraOuro.NOME_BUCKET);
             }
             if (cfg.prefixo == null || cfg.prefixo.isBlank()) {
-                cfg.prefixo = primeiroEnv("S3_PREFIX_GOLD", LeituraGold.PREFIXO_GOLD);
+                // S3_PREFIX_GOLD continua aceito para nao quebrar configuracoes antigas.
+                cfg.prefixo = primeiroEnv("S3_PREFIXO_OURO", "S3_PREFIX_GOLD", LeituraOuro.PREFIXO_OURO);
             }
         }
 
@@ -131,8 +132,8 @@ public final class ArgumentosRelatorio {
                 "  --fim=DATA          data final (inclusive)",
                 "  --entrada=ARQUIVO   JSON local do histórico; se ausente, lê do S3",
                 "  --saida=ARQUIVO     caminho do PDF (padrão: relatorio-processos_INICIO_a_FIM.pdf)",
-                "  --bucket=NOME       bucket do Gold (padrão: MONITORE_BUCKET ou S3_BUCKET)",
-                "  --prefixo=PASTA     prefixo do Gold (padrão: S3_PREFIX_GOLD ou gold/)",
+                "  --bucket=NOME       bucket da camada Ouro (padrão: MONITORE_BUCKET ou S3_BUCKET)",
+                "  --prefixo=PASTA     prefixo da camada Ouro (padrão: S3_PREFIXO_OURO ou ouro/)",
                 "  --ajuda             mostra esta mensagem");
     }
 

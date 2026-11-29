@@ -14,27 +14,27 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Busca e interpreta o historico de processos da camada Gold.
+ * Busca e interpreta o historico de processos da camada Ouro.
  * Aceita os formatos de JSON usados pelo pipeline (snake_case, UPPER_CASE e camelCase).
  */
-public class HistoricoGold {
+public class HistoricoOuro {
     private static final String NOME_ARQUIVO = "historico_processos.json";
     private static final String SEM_DADO = "—";
     private static final Pattern DATA_BRASILEIRA = Pattern.compile("^(\\d{2})/(\\d{2})/(\\d{4})");
 
-    private final LeituraGold leitura;
+    private final LeituraOuro leitura;
     private final String jsonLocal;
     private final List<Processo> processos = new ArrayList<>();
     private String atualizadoEm = SEM_DADO;
 
-    /** Le o historico diretamente do bucket do Gold. */
-    public HistoricoGold(LeituraGold leitura) {
+    /** Le o historico diretamente do bucket do Ouro. */
+    public HistoricoOuro(LeituraOuro leitura) {
         this.leitura = leitura;
         this.jsonLocal = null;
     }
 
     /** Via alternativa para testar com um JSON local, sem precisar do S3. */
-    public HistoricoGold(String json) {
+    public HistoricoOuro(String json) {
         this.leitura = null;
         this.jsonLocal = json;
     }
@@ -51,7 +51,7 @@ public class HistoricoGold {
             }
 
             // O pipeline atual grava { "atualizado_em": ..., "registros": [...] },
-            // mas tambem existem versoes do Gold com um array direto na raiz.
+            // mas tambem existem versoes do Ouro com um array direto na raiz.
             JsonNode registros = raiz.isArray() ? raiz : raiz.path("registros");
             for (JsonNode registro : registros) {
                 processos.add(paraProcesso(registro));
@@ -62,7 +62,7 @@ public class HistoricoGold {
                 atualizadoEm = atualizado.asText();
             }
         } catch (Exception e) {
-            throw new IllegalStateException("Não foi possível ler o histórico Gold: " + e.getMessage(), e);
+            throw new IllegalStateException("Não foi possível ler o histórico Ouro: " + e.getMessage(), e);
         }
     }
 

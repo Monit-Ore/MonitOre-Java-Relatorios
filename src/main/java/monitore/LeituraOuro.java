@@ -10,31 +10,31 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Responsável por ler do S3 os objetos da camada Gold.
+ * Responsável por ler do S3 os objetos da camada Ouro.
  */
-public class LeituraGold implements AutoCloseable {
+public class LeituraOuro implements AutoCloseable {
     public static final String NOME_BUCKET = "s3-monitore-teste-14-10";
-    public static final String PREFIXO_GOLD = "gold/";
+    public static final String PREFIXO_OURO = "ouro/";
 
     private final String nomeBucket;
     private final String prefixo;
     private final S3Client s3Client;
 
-    public LeituraGold() {
-        this(NOME_BUCKET, PREFIXO_GOLD);
+    public LeituraOuro() {
+        this(NOME_BUCKET, PREFIXO_OURO);
     }
 
-    public LeituraGold(String nomeBucket, String prefixo) {
+    public LeituraOuro(String nomeBucket, String prefixo) {
         this.nomeBucket = nomeBucket;
         this.prefixo = prefixo;
         this.s3Client = new S3Provider().getS3Client();
     }
 
     /**
-     * Lista todas as chaves do bucket que começam com o prefixo Gold.
+     * Lista todas as chaves do bucket que começam com o prefixo Ouro.
      * Usa listObjectsV2 com paginação para buscar todos os objetos, não apenas a primeira página.
      *
-     * @return lista de chaves (ex.: gold/processos_atencao.json)
+     * @return lista de chaves (ex.: ouro/processos_atencao.json)
      */
     public List<String> listarObjetos() {
         List<String> chaves = new ArrayList<>();
@@ -61,7 +61,7 @@ public class LeituraGold implements AutoCloseable {
     }
 
     /**
-     * Baixa o conteúdo de um JSON do Gold pelo nome do arquivo (ex.: historico_processos.json).
+     * Baixa o conteúdo de um JSON do Ouro pelo nome do arquivo (ex.: historico_processos.json).
      * O arquivo pode estar direto no prefixo ou em subpastas.
      */
     public String lerJson(String nomeArquivo) {

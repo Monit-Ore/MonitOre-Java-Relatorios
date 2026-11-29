@@ -32,7 +32,7 @@ public class Main {
                     ? Files.readString(configuracao.getEntrada(), StandardCharsets.UTF_8)
                     : lerHistoricoDoS3(configuracao);
 
-            HistoricoGold historico = new HistoricoGold(json);
+            HistoricoOuro historico = new HistoricoOuro(json);
             historico.carregar();
             int leiturasNoPeriodo = historico.filtrarPorPeriodo(
                     configuracao.getInicio(), configuracao.getFim());
@@ -67,9 +67,9 @@ public class Main {
         }
     }
 
-    /** Modo autônomo: o jar busca o histórico diretamente na camada Gold do S3. */
+    /** Modo autônomo: o jar busca o histórico diretamente na camada Ouro do S3. */
     private static String lerHistoricoDoS3(ArgumentosRelatorio configuracao) {
-        try (LeituraGold leitura = new LeituraGold(
+        try (LeituraOuro leitura = new LeituraOuro(
                 configuracao.getBucket(), configuracao.getPrefixo())) {
             return leitura.lerJson("historico_processos.json");
         }
